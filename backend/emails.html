@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Emails mockup · The Hoop Ministry</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mockup.css">
+  <script src="clock.js"></script>
+</head>
+<body class="mk">
+  <main>
+    <h1>Emails players get</h1>
+    <p class="sub">Newest first. The buttons inside work: tap “I’m in” and the dashboard updates.</p>
+    <div class="inbox"><ul id="list"></ul><div class="letter"><iframe id="mail" title="The email"></iframe></div></div>
+  </main>
+  <script src="backend.js"></script>
+  <script>
+const mails = HM_MOCK.open().sim.mail.slice().reverse(), list = document.getElementById("list"), frame = document.getElementById("mail");
+const show = i => { frame.srcdoc = '<meta name="viewport" content="width=device-width,initial-scale=1"><base target="_top"><body style="margin:0">' + mails[i].htmlBody; [...list.querySelectorAll("button")].forEach((b, j) => b.setAttribute("aria-pressed", j === i)); };
+mails.forEach((m, i) => { const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("b"), s = document.createElement("span"); b.type = "button"; t.textContent = m.subject; s.textContent = "To " + m.to; b.append(t, s); b.onclick = () => show(i); li.append(b); list.append(li); });
+frame.onload = () => { frame.style.height = "0"; frame.style.height = frame.contentDocument.documentElement.scrollHeight + "px"; };
+addEventListener("resize", () => frame.onload());
+if (mails.length) show(0);</script>
+</body>
+</html>

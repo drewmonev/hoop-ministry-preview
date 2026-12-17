@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Player answer mockup · The Hoop Ministry</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <style>
+    body { background: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+    .r-top { padding: 18px 20px; color: #fff; }
+    .r-main { flex: 1; display: grid; place-items: start center; padding: 10px 16px 48px; }
+    .r-card { width: 100%; max-width: 480px; }
+    .r-card h1 { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: .95; margin: 4px 0 10px; }
+    .r-card .big { font-size: 56px; line-height: 1; }
+    .r-run { background: var(--cream); border-radius: 14px; padding: 14px 16px; margin: 16px 0; font-size: 15.5px; }
+    .r-run div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+    .r-run div + div { margin-top: 6px; }
+    .r-run b { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+    .r-run a { color: var(--court-dark); }
+    .r-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .r-choice { padding: 16px 10px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; color: var(--ink); }
+    .r-choice[aria-pressed="true"].in { background: var(--go); border-color: var(--go); color: #fff; }
+    .r-choice[aria-pressed="true"].out { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .r-choice:disabled { opacity: .6; cursor: progress; }
+    .r-status { font-size: 15px; color: var(--muted); margin: 12px 0 0; min-height: 1.4em; }
+    .r-cal { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--court-dark); }
+    .skeleton { height: 18px; border-radius: 8px; background: linear-gradient(90deg, #eee 0%, #f6f6f6 50%, #eee 100%); background-size: 200% 100%; animation: sk 1.2s infinite; margin: 10px 0; }
+    @keyframes sk { to { background-position: -200% 0; } }
+    .btn-danger { background: var(--no); color: #fff; }
+  </style>
+  <link rel="stylesheet" href="theme-clean.css?v=8">
+  <link rel="stylesheet" href="mockup.css">
+  <script src="clock.js"></script>
+</head>
+<body class="rsvp">
+  <header class="r-top"><a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30" height="30"><span>The Hoop Ministry</span></a></header>
+  <main class="r-main">
+    <div class="card r-card" id="card" aria-live="polite">
+      <div class="skeleton" style="width:40%"></div>
+      <div class="skeleton" style="width:85%;height:34px"></div>
+      <div class="skeleton" style="width:70%"></div>
+    </div>
+  </main>
+  <script src="config.js?v=1"></script>
+  <script src="api.js?v=1"></script>
+  <script src="backend.js"></script>
+  <script src="rsvp.js?v=2"></script>
+</body>
+</html>

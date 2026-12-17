@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Organizer mockup · The Hoop Ministry</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="organizer.css?v=12">
+  <link rel="stylesheet" href="theme-clean.css?v=8">
+  <link rel="stylesheet" href="mockup.css">
+  <script src="clock.js"></script>
+  <meta property="og:title" content="Hoop Ministry backend mockup">
+  <meta property="og:description" content="A clickable mockup with sample players. Not the official site.">
+  <meta property="og:image" content="https://drewmonev.github.io/hoop-ministry-preview/assets/share-card.png">
+</head>
+<body class="org">
+  <header class="o-top">
+    <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Hoop Ministry <em>Organizers</em></span></a>
+    <div class="o-me" id="me" hidden>
+      <span id="meName"></span>
+      <button class="o-link" id="refreshBtn" title="Refresh">↻ Refresh</button>
+      <button class="o-link" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <main id="signin" class="o-signin" hidden>
+    <form class="card" id="codeForm">
+      <h1>Organizer sign-in</h1>
+      <p>This is a mockup, so any code works. On the real page, each leader gets a personal code.</p>
+      <label>Your code
+        <input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HOOP-XXXX-XXXX" required>
+      </label>
+      <label class="o-check"><input type="checkbox" name="remember" checked> Remember me on this device</label>
+      <p class="form-error" id="codeError" role="alert" hidden></p>
+      <button class="btn btn-ball wide" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <main id="app" class="o-app" hidden>
+    <section class="o-stats" aria-label="Summary">
+      <div class="o-stat"><b id="sActive">–</b><span>Active <small id="sCap"></small></span><div class="o-mini"><i id="sCapBar"></i></div></div>
+      <div class="o-stat"><b id="sWait">–</b><span>Waitlist</span></div>
+      <div class="o-stat"><b id="sNext">–</b><span id="sNextLabel">Next run</span></div>
+      <div class="o-stat"><b id="sQuota">–</b><span>Emails left today <small id="sQueued"></small></span></div>
+    </section>
+    <div class="o-warn" id="siteWarn" hidden>Set <b>Site URL</b> on the Sheet’s Settings tab before sending invites, so the email buttons know where to go.</div>
+
+    <nav class="o-tabs" role="tablist">
+      <button role="tab" data-tab="runs" aria-selected="true">Runs</button>
+      <button role="tab" data-tab="players" aria-selected="false">Players</button>
+      <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+    </nav>
+
+    <section class="o-pane" id="pane-runs">
+      <div class="o-runs-layout">
+        <div class="o-runlist">
+          <div class="o-row-between"><h2>Upcoming runs</h2><button class="btn btn-ball sm" id="newRunBtn">+ New run</button></div>
+          <div id="runList"></div>
+          <details class="o-past" id="pastWrap" hidden><summary>Past &amp; cancelled runs</summary><div id="pastList"></div></details>
+        </div>
+        <div class="o-rundetail" id="runDetail">
+          <div class="o-empty">Pick a run to see who’s coming, or make a new one.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-pane" id="pane-players" hidden>
+      <div class="o-row-between wrap-gap">
+        <div class="o-chips" id="statusChips" role="group" aria-label="Filter by status">
+          <button data-f="Active" aria-pressed="true">Active <span></span></button>
+          <button data-f="Waitlist" aria-pressed="false">Waitlist <span></span></button>
+          <button data-f="Inactive" aria-pressed="false">Inactive <span></span></button>
+          <button data-f="all" aria-pressed="false">All <span></span></button>
+        </div>
+        <input class="o-search" id="search" type="search" placeholder="Search name, email, phone">
+      </div>
+      <div class="o-bulk" id="bulk" hidden>
+        <b id="bulkCount"></b>
+        <button class="btn sm btn-go" data-set="Active">Move to Active</button>
+        <button class="btn sm btn-light" data-set="Waitlist">Move to Waitlist</button>
+        <button class="btn sm btn-light" data-set="Inactive">Mark inactive</button>
+        <button class="o-link" id="bulkClear">Clear</button>
+      </div>
+      <div class="o-tablewrap">
+        <table class="o-table" id="playersTable">
+          <thead><tr><th class="c"><input type="checkbox" id="checkAll" aria-label="Select all shown"></th><th>Name</th><th>Status</th><th class="hide-sm">Email</th><th class="hide-sm">Phone</th><th class="hide-sm">Signed up</th><th class="hide-sm" title="Runs checked in at">Runs</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="o-hint">Waitlist order is by sign-up date (oldest first). To add notes or fix a typo, edit the Players tab in the Google Sheet.</p>
+    </section>
+
+    <section class="o-pane" id="pane-settings" hidden>
+      <form class="card o-settings" id="settingsForm">
+        <h2>Community settings</h2>
+        <label>Player cap
+          <input name="cap" type="number" min="1" max="2000" required>
+          <small>Most players on Active at once. You can’t activate more than this.</small>
+        </label>
+        <label>New sign-ups go to
+          <select name="mode"><option value="waitlist">Waitlist (leaders choose who joins)</option><option value="auto">Active, while there’s room</option></select>
+        </label>
+        <label class="o-check"><input type="checkbox" name="accepting"> Website sign-up form is open</label>
+        <p class="form-error" id="setError" hidden></p>
+        <button class="btn btn-ball" type="submit">Save settings</button>
+        <p class="o-hint">Organizer codes are added and removed in the Google Sheet: <b>Hoop Ministry</b> menu → Add an organizer.</p>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="runDialog" class="o-dialog">
+    <form method="dialog" id="runForm">
+      <h2 id="runDialogTitle">New run</h2>
+      <div class="o-grid2">
+        <label>Date <input name="date" type="date" required></label>
+        <label>Max players <input name="max" type="number" min="0" placeholder="No limit"></label>
+        <label>Starts <input name="start" type="time" required step="900"></label>
+        <label>Ends <input name="end" type="time" step="900"></label>
+      </div>
+      <fieldset class="o-court">
+        <legend>Court</legend>
+        <label><input type="radio" name="court" value="Full court" checked> <span>Full court <small>5 on 5</small></span></label>
+        <label><input type="radio" name="court" value="Half court"> <span>Half court <small>3 on 3</small></span></label>
+      </fieldset>
+      <label>Place <input name="place" required maxlength="120" placeholder="Gym or park name"></label>
+      <label>Address <input name="address" maxlength="200" placeholder="Street, city (for the map link)"></label>
+      <label>Details <textarea name="details" rows="3" maxlength="1000" placeholder="Bring a white and a dark shirt, park in the back lot…"></textarea></label>
+      <p class="o-hint">With a max, extra “I’m in” answers go on standby and move up automatically if someone drops out.</p>
+      <p class="form-error" id="runError" hidden></p>
+      <div class="o-actions"><button class="btn btn-light" value="cancel" formnovalidate>Cancel</button><button class="btn btn-ball" id="runSave" value="save">Save run</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="sendDialog" class="o-dialog wide">
+    <form method="dialog" id="sendForm">
+      <h2 id="sendTitle">Send invites</h2>
+      <p class="o-sub" id="sendRun"></p>
+      <fieldset class="o-aud" id="audience">
+        <legend>Who gets it</legend>
+        <label><input type="radio" name="aud" value="active" checked> Active players <span data-n="active"></span></label>
+        <label><input type="radio" name="aud" value="waitlist"> Waitlist <span data-n="waitlist"></span></label>
+        <label><input type="radio" name="aud" value="everyone"> Everyone (Active + Waitlist) <span data-n="everyone"></span></label>
+        <label><input type="radio" name="aud" value="picked"> Pick people <span data-n="picked"></span></label>
+      </fieldset>
+      <div class="o-pick" id="pickBox" hidden>
+        <input class="o-search" id="pickSearch" type="search" placeholder="Search">
+        <div class="o-picklist" id="pickList"></div>
+      </div>
+      <label>Note from you (optional)
+        <textarea name="note" rows="3" maxlength="2000" placeholder="e.g. We’re in the small gym this week. Bring water!"></textarea>
+      </label>
+      <details class="o-preview"><summary>Preview the email</summary><div id="preview"></div></details>
+      <div class="o-sendsum" id="sendSum"></div>
+      <p class="form-error" id="sendError" hidden></p>
+      <div class="o-actions"><button class="btn btn-light" value="cancel" formnovalidate>Cancel</button><button class="btn btn-ball" id="sendGo" value="send">Send</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="cancelDialog" class="o-dialog">
+    <form method="dialog" id="cancelForm">
+      <h2>Cancel this run?</h2>
+      <p class="o-sub" id="cancelRunText"></p>
+      <label class="o-check"><input type="checkbox" name="notify" checked> Email everyone who was invited and hasn’t said no</label>
+      <label>Reason (optional, goes in the email) <textarea name="note" rows="2" maxlength="500" placeholder="Gym is closed for a tournament."></textarea></label>
+      <p class="form-error" id="cancelError" hidden></p>
+      <div class="o-actions"><button class="btn btn-light" value="cancel" formnovalidate>Keep the run</button><button class="btn btn-danger" id="cancelGo" value="go">Cancel run</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="activateDialog" class="o-dialog">
+    <form method="dialog" id="activateForm">
+      <h2 id="actTitle">Move to Active</h2>
+      <p class="o-sub" id="actText"></p>
+      <label class="o-check"><input type="checkbox" name="notify" checked> Email them a “spot opened, welcome” note</label>
+      <label>Add a note (optional) <textarea name="note" rows="2" maxlength="1000"></textarea></label>
+      <p class="form-error" id="actError" hidden></p>
+      <div class="o-actions"><button class="btn btn-light" value="cancel" formnovalidate>Cancel</button><button class="btn btn-go" id="actGo" value="go">Move to Active</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="checkDialog" class="o-dialog o-checkin" aria-labelledby="ciTitle">
+    <div class="ci-head">
+      <div><h2 id="ciTitle">Check in</h2><p class="o-sub" id="ciRun"></p></div>
+      <button class="ci-close" id="ciClose" aria-label="Close check-in">&#10005;</button>
+    </div>
+    <div class="ci-count"><b id="ciHere">0</b><span id="ciOf">here</span><div class="ci-bar"><i id="ciBar"></i></div></div>
+    <input class="o-search ci-search" id="ciSearch" type="search" placeholder="Search a name to check in a walk-in" autocomplete="off">
+    <div class="ci-list" id="ciList"></div>
+  </dialog>
+
+  <div class="o-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js?v=1"></script>
+  <script src="api.js?v=1"></script>
+  <script src="backend.js"></script>
+  <script src="organizer.js?v=9"></script>
+</body>
+</html>
