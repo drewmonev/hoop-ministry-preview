@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hoop Ministry · Concept preview</title>
+  <meta name="claude:search" content="Concept preview of a website for a basketball ministry in San Jose. One scrolling home page with a video opening, photos from Friday night runs, a 3D gym to look around, questions and a demo waitlist form that saves nothing. Black and white.">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="The Hoop Ministry is a basketball ministry in San Jose, CA. Spreading God's love through basketball. Join the community or the waitlist.">
+  <meta property="og:title" content="The Hoop Ministry">
+  <meta property="og:description" content="Spreading God's love through basketball. San Jose, CA.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="theme-clean.css?v=8">
+  <link rel="stylesheet" href="theme-majestic.css?v=3">
+  <link rel="stylesheet" href="theme-taste.css?v=12">
+  <style>.preview-strip { margin: 0; padding: 9px 20px; background: #111; color: #fff; font: 500 14px/1.4 Barlow, sans-serif; text-align: center; }</style>
+</head>
+<body>
+  <p class="preview-strip">Concept preview, not the official site. Player numbers are samples and the waitlist form saves nothing.</p>
+  <a class="skip" href="#join">Skip to sign-up</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="The Hoop Ministry, home">
+      <img src="assets/mark.svg" alt="" width="34" height="34">
+      <span>The Hoop Ministry</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#runs">Runs</a>
+      <a href="#court">Court</a>
+      <a href="#community">Community</a>
+      <a class="nav-cta" href="#join">Waitlist</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuSheet" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="mb-open" d="M4 7h16M4 12h16M4 17h16"/><path class="mb-close" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+  </header>
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <nav aria-label="Menu">
+      <a class="ml" href="#about">About</a>
+      <a class="ml" href="#runs">Runs</a>
+      <a class="ml" href="#faq">Questions</a>
+      <a class="ml" href="#court">3D court</a>
+      <a class="ml" href="#community">Community</a>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn btn-ball wide" href="#join">Join the waitlist →</a>
+      <p>Fridays · 7:00 PM · The Grove, San Jose</p>
+    </div>
+  </div>
+
+  <main>
+
+    <section class="hero">
+      <div class="gym3d" id="gym3d" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1><span style="--i:0">Spreading</span> <span style="--i:1">God’s</span> <span style="--i:2">love</span> <span style="--i:3">through</span> <span style="--i:4">basketball.</span></h1>
+        <p class="lede">Friday nights at 7:00 PM at The Grove, San Jose. We play hard, pray together, and do life as a family.</p>
+        <div class="hero-cta">
+          <a class="btn btn-ball" href="#join" id="heroCta">Join the waitlist</a>
+          <a class="btn btn-glass" href="#court">Explore the gym</a>
+        </div>
+        <p class="spots-pill full" id="heroSpots">Currently waitlist only</p>
+      </div>
+    </section>
+
+
+    <section class="about wrap" id="about">
+      <div class="about-copy">
+        <h2>A run with a purpose</h2>
+        <p>The Hoop Ministry is a community of hoopers in San Jose who love the game and love Jesus. Basketball brings us together. Faith, friendship and showing up for each other keep us together.</p>
+        <p>Whether you’ve been following Jesus your whole life or you’re just here to hoop, you’re welcome on our court.</p>
+        <a class="sec-link" data-grove href="https://www.instagram.com/the.grove.cc/" target="_blank" rel="noopener">Connected with The Grove<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="about-photo" data-clip="assets/clips/intro.mp4?v=3" data-rate="0.7" data-clip-loop>
+        <img src="assets/ig/intro-celebrating.jpg" alt="A player running back up the court smiling while the whole gym celebrates behind" width="720" height="580">
+        <button class="clip-toggle" type="button" aria-label="Pause video" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+      </div>
+      <div class="stat-stack" id="facts" aria-label="Quick facts">
+        <div class="stat stat-next">
+          <div class="cal" aria-hidden="true"><i id="calMon">FRI</i><b id="calDay">–</b></div>
+          <div class="stat-text">
+            <span class="stat-kicker" id="nextKicker">Next run</span>
+            <b id="nextWhen">Friday nights</b>
+            <span class="stat-label" id="nextPlace">at The Grove, San Jose</span>
+            <span class="countdown" id="countdown" hidden></span>
+          </div>
+        </div>
+        <div class="stat stat-people">
+          <div class="stat-head">
+            <b><span id="statCount">100</span><small> / <span id="statCap">100</span></small></b>
+            <span class="stat-tag" id="statTag">Waitlist open</span>
+          </div>
+          <span class="stat-label" id="statPeopleLabel">players in the community</span>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+        </div>
+        <div class="stat stat-quarter">
+          <div class="stat-text">
+            <span class="stat-kicker">New spots open</span>
+            <b id="qWhen">Every quarter</b>
+            <span class="stat-label">Leaders review the waitlist every quarter, in sign-up order</span>
+          </div>
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="ring-bg"/><circle cx="32" cy="32" r="27" class="ring-fill" id="qRing"/></svg>
+            <span><em id="qDays">–</em><small>days</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="runs" id="runs">
+      <div class="wrap sec-head">
+        <div>
+          <h2>What a Friday run looks like</h2>
+        </div>
+        <a class="sec-link" data-ig href="https://www.instagram.com/thehoopministry/" target="_blank" rel="noopener">More on Instagram<span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ol class="steps run-cards" data-swipe data-clip-row aria-label="What a run looks like, in order">
+        <li data-clip="assets/clips/check-in.mp4?v=2" data-rate="0.5">
+          <img src="assets/ig/greeting-hug.jpg" alt="Two friends laughing as they hug hello before a run" loading="lazy" width="720" height="1280">
+          <h3>Check in</h3>
+          <p>Say what’s up, lace up and warm up. New faces get introduced, nobody stands on the side alone.</p>
+        </li>
+        <li data-clip="assets/clips/run-games.mp4" data-rate="1">
+          <img src="assets/ig/run-layup.jpg" alt="A player going up for a layup over a defender" loading="lazy" width="720" height="1280">
+          <h3>Run games</h3>
+          <p>Competitive full-court runs. Play hard, play clean, and make the people around you better.</p>
+        </li>
+        <li data-clip="assets/clips/huddle.mp4" data-rate="1">
+          <img src="assets/ig/huddle-hands.jpg" alt="Players huddled with fists raised at center court" loading="lazy" width="360" height="640">
+          <h3>Huddle up</h3>
+          <p>We circle up at center court for a short word from Scripture and pray together.</p>
+        </li>
+        <li data-clip="assets/clips/stay.mp4?v=3" data-rate="0.7">
+          <img src="assets/ig/brothers-smiling.jpg" alt="Two players laughing together after a run" loading="lazy" width="360" height="640">
+          <h3>Stay a while</h3>
+          <p>The run ends, the friendships don’t. Hang out, grab food, and join a small group.</p>
+        </li>
+      </ol>
+      <div class="wrap">
+        <p class="runs-note">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Players get an email before each run with the gym, time and details. One tap tells us you’re in.
+        </p>
+      </div>
+    </section>
+
+
+    <section class="verse" aria-label="Our verse">
+      <div class="wrap verse-grid">
+        <blockquote>
+          <p data-light>“Let your light shine before others, that they may see your good deeds and glorify your Father in heaven.”</p>
+          <cite>Matthew 5:16</cite>
+        </blockquote>
+        <img src="assets/ig/hands-raised.jpg?v=2" alt="Players in a circle with their fists raised together" loading="lazy" width="720" height="770">
+      </div>
+    </section>
+
+
+    <section class="court wrap" id="court" aria-labelledby="courtTitle">
+      <h2 id="courtTitle">Step onto the court</h2>
+      <p class="court-lede">Look around The Grove before your first run.</p>
+      <div class="court-stage" id="court3d" tabindex="0" role="application" aria-label="3D model of the gym. Arrow keys look around, plus and minus zoom.">
+        <img class="court-poster" src="assets/video/hero-poster.jpg?v=4" alt="" loading="lazy">
+        <button class="btn btn-ball court-start" id="courtStart" type="button" hidden>Load the 3D court</button>
+        <p class="court-msg">The 3D court isn’t available on this device.</p>
+        <p class="court-hint" aria-hidden="true">Drag to look around</p>
+        <div class="court-zoom">
+          <button type="button" data-court data-court-zoom="-1" aria-label="Zoom in">+</button>
+          <button type="button" data-court data-court-zoom="1" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <div class="court-bar">
+        <div class="court-views" role="group" aria-label="Camera views">
+          <button type="button" data-court data-court-view="full" aria-pressed="true">Full court</button>
+          <button type="button" data-court data-court-view="balcony" aria-pressed="false">Balcony</button>
+          <button type="button" data-court data-court-view="logo" aria-pressed="false">Logo wall</button>
+          <button type="button" data-court data-court-view="entrance" aria-pressed="false">Entrance</button>
+          <button type="button" data-court data-court-view="desk" aria-pressed="false">Front desk</button>
+          <button type="button" data-court data-court-view="freethrow" aria-pressed="false">Free throw</button>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pillars wrap" id="community">
+      <img class="pillars-photo" src="assets/ig/crew-on-court.jpg?v=2" alt="Five players smiling arm in arm on the court" loading="lazy" width="720" height="800">
+      <div class="pillars-copy">
+        <h2>The people you’ll play with</h2>
+        <dl>
+          <div><dt>Community</dt><dd>A crew of hoopers who know your name, cheer your buckets, and have your back.</dd></div>
+          <div><dt>Family</dt><dd>We celebrate together, pray for each other, and show up when life gets hard.</dd></div>
+          <div><dt>Small groups</dt><dd>Smaller circles where we open the Bible, ask real questions, and grow in faith together.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+    <section class="join" id="join">
+      <div class="wrap join-grid">
+        <div class="join-copy">
+          <h2>Join the waitlist</h2>
+          <p class="full-note" id="fullNote"><b>We’re currently full.</b> All <span class="capText">100</span> spots are taken, so new sign-ups go on the waitlist.</p>
+          <details class="how" id="how" open>
+            <summary>How the waitlist works</summary>
+          <p>To keep runs a good size, the community is limited to <b class="capText">100</b> players. Leaders look at the list every quarter and open spots for people on the waitlist, in sign-up order.</p>
+          <div class="meter" id="meter" hidden>
+            <div class="meter-bar"><span id="meterFill"></span></div>
+            <p id="meterText"></p>
+          </div>
+          <ul class="join-points">
+            <li>We’ll email you when a spot opens.</li>
+            <li>Once you’re in, you get an email before each run.</li>
+            <li>We never share your info.</li>
+          </ul>
+          </details>
+        </div>
+
+        <form class="card form" id="signupForm" novalidate>
+          <h3 id="formTitle">Join the waitlist</h3>
+          <label>Name
+            <input name="name" autocomplete="name" required maxlength="80" placeholder="First and last name">
+          </label>
+          <label>Phone number
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="(408) 555-0123">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@email.com">
+          </label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="hm_hp_note" tabindex="-1" autocomplete="off"></label>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn-ball wide" type="submit" id="submitBtn">Join the waitlist</button>
+          <p class="fine">By signing up you agree to get emails about runs from The Hoop Ministry. Every email has a link to leave the list.</p>
+        </form>
+
+        <div class="card done" id="doneCard" hidden tabindex="-1">
+          <div class="done-ball" aria-hidden="true">🏀</div>
+          <h3 id="doneTitle">You’re on the list!</h3>
+          <p id="doneText"></p>
+          <a class="btn btn-ghost dark" data-ig href="https://www.instagram.com/thehoopministry/" target="_blank" rel="noopener">Follow @thehoopministry</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="faq wrap" id="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Questions</h2>
+      <div class="faq-list">
+        <details><summary>How do I join?</summary><p>Sign up for the waitlist above. The community is capped at <span class="capText">100</span> players so runs stay a good size. Leaders look at the list every quarter and open spots in sign-up order, and we email you when yours opens.</p></details>
+        <details><summary>When and where are runs?</summary><p>Friday nights at 7:00 PM at The Grove in San Jose. Before each run, players get an email with the gym, time and details.</p></details>
+        <details><summary>Do I have to be a Christian?</summary><p>No. Whether you’ve been following Jesus your whole life or you’re just here to hoop, you’re welcome on our court.</p></details>
+        <details><summary>What happens at a run?</summary><p>Check in and warm up, competitive full-court games, then we circle up at center court for a short word from Scripture and prayer. After that, hang out, grab food, and join a small group.</p></details>
+        <details><summary>How do I tell you I’m coming?</summary><p>Tap “I’m in” or “Can’t make it” in the email before each run. You can change your answer until the run starts.</p></details>
+        <details><summary>How do I stop getting emails?</summary><p>Every email has a link at the bottom to leave the list.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30"><span>The Hoop Ministry</span></a>
+        <p>A basketball ministry in San Jose, CA.<br>Spreading God’s love through basketball.</p>
+
+      </div>
+      <div class="foot-links">
+        <a data-ig href="https://www.instagram.com/thehoopministry/" target="_blank" rel="noopener">Instagram</a>
+        <a data-grove href="https://www.instagram.com/the.grove.cc/" target="_blank" rel="noopener">The Grove</a>
+        <a href="#join">Sign up</a>
+      </div>
+    </div>
+    <p class="wrap copy">Matthew 5:16 · © <span id="yr">2026</span> The Hoop Ministry</p>
+  </footer>
+
+  <script src="config.js?v=14"></script>
+  <script src="api.js?v=1"></script>
+  <script src="app.js?v=4"></script>
+  <script src="facts.js?v=5"></script>
+  <script src="ui.js?v=2"></script>
+  <script src="motion.js?v=2"></script>
+  <script src="court3d.js?v=40"></script>
+  <script src="hero.js?v=46" defer></script>
+</body>
+</html>
